@@ -116,6 +116,8 @@ type PageContent = {
     perPersonLabel: string;
     currencyLabel: string;
     imageAltSuffix: string;
+    bookingButton: string;
+    bookingMessage: string;
     items: Array<{ title: string; placesText: string }>;
   };
   features: Array<{ title: string; text: string }>;
@@ -173,6 +175,8 @@ const ruContent: PageContent = {
     perPersonLabel: "С человека",
     currencyLabel: "сом",
     imageAltSuffix: "в Уют хаус хостел Ош",
+    bookingButton: "Забронировать",
+    bookingMessage: "Здравствуйте, я хотел бы забронировать комнату №",
     items: [
       { title: "Четырехместный номер", placesText: "4 места" },
       { title: "Двухместный номер", placesText: "2 места" },
@@ -290,6 +294,8 @@ const enContent: PageContent = {
     perPersonLabel: "Per person",
     currencyLabel: "KGS",
     imageAltSuffix: "at Uyut House Osh Hostel",
+    bookingButton: "Book on WhatsApp",
+    bookingMessage: "Hello, I would like to book room No. ",
     items: [
       { title: "Quadruple room", placesText: "4 beds" },
       { title: "Double room", placesText: "2 beds" },

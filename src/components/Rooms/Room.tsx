@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { IRoom } from ".";
-import { getPageContent } from "@/lib/seo";
+import { getPageContent, hotelInfo } from "@/lib/seo";
 
 const Room = ({
     room,
@@ -9,6 +9,10 @@ const Room = ({
     room: IRoom;
     content: ReturnType<typeof getPageContent>["rooms"];
 }) => {
+    const whatsappUrl = `${hotelInfo.whatsappUrl}?text=${encodeURIComponent(
+        `${content.bookingMessage}${room.room}`,
+    )}`;
+
     return (
         <article className="group overflow-hidden rounded-[8px] border border-[#e3ddd1] bg-white shadow-[0_18px_48px_rgba(45,56,50,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(45,56,50,0.12)]">
             <div className="relative aspect-[4/3] overflow-hidden bg-[#e9e1d5]">
@@ -48,6 +52,15 @@ const Room = ({
                         <p className="mt-1 text-[16px] font-semibold text-[#17231f]">{room.person} {content.currencyLabel}</p>
                     </div>
                 </div>
+
+                <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#17352f] px-4 py-3 text-[14px] font-semibold text-white transition hover:bg-[#9b5e43]"
+                >
+                    {content.bookingButton}
+                </a>
             </div>
         </article>
     );
