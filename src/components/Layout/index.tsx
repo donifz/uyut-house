@@ -2,11 +2,9 @@ import Header from "../Header"
 
 const Layout = ({children}:{children:React.ReactNode}) => {
   return (
-	<div>
+	<div className="min-h-screen bg-[#f7f4ee] text-[#17231f]">
     <Header/>
-      <main>
-        {children}
-      </main>
+      {children}
     </div>
   )
 }

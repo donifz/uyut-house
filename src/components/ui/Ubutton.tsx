@@ -1,7 +1,6 @@
-
-const Ubutton = ({className, children}:{className:string, children:React.ReactNode}) => {
+const Ubutton = ({className = "", children}:{className?:string, children:React.ReactNode}) => {
   return (
-	<button className={"bg-blue rounded-[5px] py-[15px] px-7.5 text-white "+className}>
+	<button className={"inline-flex items-center justify-center rounded-[6px] bg-[#17352f] px-6 py-4 text-[15px] font-semibold text-white transition hover:bg-[#9b5e43] "+className}>
 		{children}
 	</button>
   )

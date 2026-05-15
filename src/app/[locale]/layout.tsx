@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Philosopher} from "next/font/google";
 import '@/styles/globals.css'
 import Layout from "../../components/Layout";
-
-const inter = Philosopher({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400","700"]
-});
 
 export const metadata: Metadata = {
   title: "Уют хаус хостел",
@@ -39,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <meta name="google-site-verification" content="M0w3Yyft_ONe2sw-GrSkFiYt1TrfyM9Pte5G1sUY5xE" />
-      <meta http-equiv="X-Robots-Tag" content="noindex"/>
+      <meta httpEquiv="X-Robots-Tag" content="noindex"/>
       <meta name="author" content="Уют хаус хостел"/>
       <meta name="robots" content="index, follow"/>
       <meta name="revisit-after" content="7 days"/>
@@ -48,7 +42,7 @@ export default function RootLayout({
       <meta name="geo.placename" content="Osh"/>
       <meta name="geo.region" content="KG"/>
 
-      <body className={inter.className}>
+      <body>
         <Layout>
           {children}
         </Layout>
