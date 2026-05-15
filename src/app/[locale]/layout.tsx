@@ -6,6 +6,7 @@ import {
   getStructuredData,
   stringifyJsonLd,
 } from "@/lib/seo";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export function generateMetadata({
   params,
@@ -37,6 +38,7 @@ export default function RootLayout({
         <Layout locale={params.locale}>
           {children}
         </Layout>
+        <SpeedInsights />
       </body>
     </html>
   );
