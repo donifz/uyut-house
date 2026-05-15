@@ -1,0 +1,67 @@
+import { getPageContent } from "@/lib/seo";
+
+const LocalSeo = ({ locale }: { locale: string }) => {
+  const content = getPageContent(locale);
+
+  return (
+    <section className="bg-white px-5 py-20 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div>
+          <p className="mb-3 text-[15px] font-semibold text-[#9b5e43]">
+            {content.localSeo.eyebrow}
+          </p>
+          <h2 className="max-w-2xl text-[34px] font-semibold leading-tight text-[#17231f] md:text-[48px]">
+            {content.localSeo.title}
+          </h2>
+          <div className="mt-6 space-y-5 text-[16px] leading-8 text-[#5f6b65]">
+            {content.localSeo.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {content.localSeo.highlights.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-[8px] border border-[#e3ddd1] bg-[#f7f4ee] p-5"
+              >
+                <h3 className="text-[18px] font-semibold text-[#17231f]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[14px] leading-7 text-[#647069]">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div id="faq" className="mt-6 rounded-[8px] border border-[#e3ddd1]">
+            {content.localSeo.faqs.map((item, index) => (
+              <details
+                key={item.question}
+                className="group border-b border-[#e3ddd1] p-5 last:border-b-0"
+                open={index === 0}
+              >
+                <summary className="cursor-pointer list-none text-[17px] font-semibold leading-7 text-[#17231f] marker:hidden">
+                  <span className="flex items-center justify-between gap-4">
+                    {item.question}
+                    <span className="text-[22px] font-normal text-[#9b5e43] transition group-open:rotate-45">
+                      +
+                    </span>
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-[15px] leading-7 text-[#647069]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default LocalSeo;

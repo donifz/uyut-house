@@ -3,53 +3,73 @@ import booking from "@/assets/images/booking.png";
 import google from "@/assets/images/google-maps.png";
 import ostrovok from "@/assets/images/ostrovok_logo_png.png";
 import Image from "next/image";
+import { getPageContent, hotelInfo } from "@/lib/seo";
+import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 const cooperData = [
     {
         name: "2GIS",
-        href: "https://go.2gis.com/m7utj",
+        href: hotelInfo.twoGisUrl,
         icon: twogis,
     },
     {
         name: "Booking",
-        href: "https://www.booking.com/hotel/kg/uiut-khostel-osh.ru.html",
+        href: hotelInfo.bookingUrl,
         icon: booking,
     },
     {
         name: "Google maps",
-        href: "https://g.co/kgs/9HQ7HGA",
+        href: hotelInfo.googleMapsUrl,
         icon: google,
     },
     {
         name: "Ostrovok",
-        href: "https://ostrovok.ru/hotel/kyrgyzstan/osh2/mid10479279/uyut_house_osh_hostel/",
+        href: hotelInfo.ostrovokUrl,
         icon: ostrovok,
     },
 ];
 
-const instagramUrl = "https://www.instagram.com/uyuthouse.osh/";
+const instagramUrl = hotelInfo.instagramUrl;
+const whatsappUrl = hotelInfo.whatsappUrl;
 
-const Cooperation = () => {
+const Cooperation = ({ locale }: { locale: string }) => {
+    const content = getPageContent(locale);
+
     return (
         <section id="booking" className="bg-white px-5 py-20 md:px-8 md:py-24">
             <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
                 <div>
-                    <p className="mb-3 text-[15px] font-semibold text-[#9b5e43]">Бронирование</p>
+                    <p className="mb-3 text-[15px] font-semibold text-[#9b5e43]">{content.cooperation.eyebrow}</p>
                     <h2 className="text-[34px] font-semibold leading-tight text-[#17231f] md:text-[48px]">
-                        Свяжитесь напрямую или выберите площадку
+                        {content.cooperation.title}
                     </h2>
                     <p className="mt-5 max-w-xl text-[16px] leading-8 text-[#5f6b65]">
-                        Актуальную свободную комнату удобнее всего уточнить по телефону. Также нас можно найти в Instagram, на картах и сервисах бронирования.
+                        {content.cooperation.description}
                     </p>
                     <div className="mt-8 flex flex-col gap-3 text-[18px] font-semibold text-[#17352f]">
-                        <a href="tel:+996553002992" className="transition hover:text-[#9b5e43]">
-                            +996 553 00 29 92
+                        <a href={hotelInfo.primaryPhoneHref} className="transition hover:text-[#9b5e43]">
+                            {hotelInfo.phones[0]}
                         </a>
                         <a href="tel:+996772100506" className="transition hover:text-[#9b5e43]">
-                            +996 772 10 05 06
+                            {hotelInfo.phones[1]}
                         </a>
-                        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#9b5e43]">
+                        <a
+                            href={instagramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 transition hover:text-[#9b5e43]"
+                        >
+                            <InstagramIcon className="h-5 w-5" />
                             Instagram @uyuthouse.osh
+                        </a>
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 transition hover:text-[#9b5e43]"
+                        >
+                            <WhatsAppIcon className="h-5 w-5" />
+                            WhatsApp {hotelInfo.phones[0]}
                         </a>
                     </div>
                 </div>
@@ -69,7 +89,7 @@ const Cooperation = () => {
                             <span>
                                 <span className="block text-[18px] font-semibold text-[#17231f]">{item.name}</span>
                                 <span className="mt-1 block text-[13px] text-[#647069] transition group-hover:text-[#9b5e43]">
-                                    Открыть
+                                    {content.cooperation.openLabel}
                                 </span>
                             </span>
                         </a>
