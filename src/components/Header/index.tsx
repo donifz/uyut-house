@@ -18,36 +18,44 @@ const whatsappUrl = hotelInfo.whatsappUrl;
 const Header = ({ locale }: { locale: string }) => {
     const currentLocale = normalizeLocale(locale);
     const content = getPageContent(currentLocale);
+    const reviewHref = `/${currentLocale}/write-review`;
+    const reviewLabel = currentLocale === "en" ? "Write a review" : "Оставить отзыв";
 
     return (
         <div className="bg-[#f7f4ee]">
-            <section className="relative min-h-[560px] overflow-hidden bg-[#17352f] text-white md:min-h-[640px]">
+            <section className="relative min-h-[680px] overflow-hidden bg-[#17352f] text-white md:min-h-[760px]">
                 <Image
                     src={heroImage}
                     alt={content.header.heroAlt}
                     fill
                     priority
                     sizes="100vw"
-                    className="object-cover object-center"
+                    className="scale-[1.02] object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,31,28,0.88)_0%,rgba(13,31,28,0.62)_44%,rgba(13,31,28,0.18)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,29,25,0.94)_0%,rgba(11,29,25,0.72)_46%,rgba(11,29,25,0.24)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(11,29,25,0.78)_0%,transparent_45%)]" />
 
-                <div className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col px-5 md:min-h-[640px] md:px-8 lg:px-10">
-                    <header className="flex h-20 items-center justify-between gap-5 md:h-24">
+                <div className="relative mx-auto flex min-h-[680px] max-w-7xl flex-col px-5 md:min-h-[760px] md:px-8 lg:px-10">
+                    <header className="mt-4 flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#102d27]/55 px-3 shadow-2xl shadow-black/10 backdrop-blur-md md:mt-6 md:h-[76px] md:px-5">
                         <a href="#" className="flex items-center gap-3" aria-label={hotelInfo.name}>
                             <Image
                                 src={logo}
-                                width={52}
-                                height={52}
+                                width={48}
+                                height={48}
                                 alt={content.header.logoAlt}
-                                className="rounded-full border border-white/30"
+                                className="h-11 w-11 rounded-full border-2 border-white/70 object-cover"
                             />
-                            <span className="text-[18px] font-semibold leading-none md:text-[20px]">
-                                {hotelInfo.shortName}
+                            <span>
+                                <span className="block text-[16px] font-semibold leading-none md:text-[18px]">
+                                    {hotelInfo.shortName}
+                                </span>
+                                <span className="mt-1 hidden text-[10px] uppercase tracking-[0.16em] text-white/55 sm:block">
+                                    Osh · Kyrgyzstan
+                                </span>
                             </span>
                         </a>
 
-                        <nav className="hidden items-center gap-7 text-[14px] text-white/80 md:flex">
+                        <nav className="hidden items-center gap-6 text-[13px] font-medium text-white/75 lg:flex">
                             <a className="transition hover:text-white" href="#rooms">
                                 {content.header.navRooms}
                             </a>
@@ -62,6 +70,9 @@ const Header = ({ locale }: { locale: string }) => {
                             >
                                 {content.header.navMap}
                             </a>
+                            <Link className="transition hover:text-[#f4c27d]" href={reviewHref}>
+                                {reviewLabel}
+                            </Link>
                             <a
                                 className="inline-flex items-center gap-1.5 transition hover:text-white"
                                 href={instagramUrl}
@@ -83,7 +94,7 @@ const Header = ({ locale }: { locale: string }) => {
                         </nav>
 
                         <div className="flex items-center gap-2">
-                            <div className="flex rounded-[6px] border border-white/25 p-1">
+                            <div className="flex rounded-xl border border-white/20 bg-white/5 p-1">
                                 {visibleLocales.map((item) => {
                                     const href = item === "ru" ? "/ru" : `/${item}`;
                                     const isActive = item === currentLocale;
@@ -92,7 +103,7 @@ const Header = ({ locale }: { locale: string }) => {
                                         <Link
                                             key={item}
                                             href={href}
-                                            className={`rounded-[4px] px-2.5 py-1.5 text-[12px] font-semibold transition ${
+                                            className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
                                                 isActive
                                                     ? "bg-white text-[#17352f]"
                                                     : "text-white/70 hover:text-white"
@@ -106,34 +117,34 @@ const Header = ({ locale }: { locale: string }) => {
 
                             <a
                                 href={hotelInfo.primaryPhoneHref}
-                                className="hidden rounded-[6px] border border-white/40 px-5 py-3 text-[14px] font-semibold text-white transition hover:border-white hover:bg-white hover:text-[#17352f] sm:inline-flex"
+                                className="hidden rounded-xl bg-[#f4c27d] px-5 py-3 text-[13px] font-semibold text-[#17352f] shadow-lg shadow-black/10 transition hover:bg-white sm:inline-flex"
                             >
                                 {content.header.call}
                             </a>
                         </div>
                     </header>
 
-                    <div className="flex flex-1 items-center py-12 md:py-16">
+                    <div className="flex flex-1 items-center py-16 md:py-20">
                         <div className="max-w-3xl">
-                            <p className="mb-5 text-[15px] font-medium text-[#f4c27d]">
+                            <p className="mb-5 inline-flex items-center rounded-full border border-[#f4c27d]/30 bg-[#f4c27d]/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#f4c27d] backdrop-blur-sm">
                                 {content.header.eyebrow}
                             </p>
-                            <h1 className="max-w-3xl text-[42px] font-semibold leading-[1.02] text-white md:text-[66px] lg:text-[76px]">
+                            <h1 className="max-w-3xl text-[44px] font-semibold leading-[0.98] tracking-[-0.04em] text-white md:text-[68px] lg:text-[80px]">
                                 {content.header.title}
                             </h1>
-                            <p className="mt-6 max-w-2xl text-[17px] leading-8 text-white/80 md:text-[19px]">
+                            <p className="mt-7 max-w-2xl text-[16px] leading-8 text-white/72 md:text-[19px]">
                                 {content.header.description}
                             </p>
                             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                                 <a
                                     href={hotelInfo.primaryPhoneHref}
-                                    className="inline-flex justify-center rounded-[6px] bg-[#f4c27d] px-6 py-4 text-[15px] font-semibold text-[#17352f] transition hover:bg-white"
+                                    className="inline-flex justify-center rounded-xl bg-[#f4c27d] px-7 py-4 text-[15px] font-semibold text-[#17352f] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-white"
                                 >
                                     {content.header.call}
                                 </a>
                                 <a
                                     href="#rooms"
-                                    className="inline-flex justify-center rounded-[6px] border border-white/40 px-6 py-4 text-[15px] font-semibold text-white transition hover:border-white hover:bg-white/10"
+                                    className="inline-flex justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
                                 >
                                     {content.header.roomsCta}
                                 </a>
@@ -143,18 +154,18 @@ const Header = ({ locale }: { locale: string }) => {
                 </div>
             </section>
 
-            <section className="bg-[#17352f] px-5 py-4 md:px-8">
-                <div className="mx-auto grid max-w-7xl gap-px overflow-hidden rounded-[8px] border border-white/10 bg-white/10 md:grid-cols-4">
+            <section className="relative bg-[#f7f4ee] px-5 pb-8 md:px-8">
+                <div className="mx-auto -mt-12 grid max-w-7xl overflow-hidden rounded-[22px] border border-white/70 bg-white shadow-[0_24px_70px_rgba(23,53,47,0.14)] md:grid-cols-4">
                     {content.header.facts.map((item) => (
-                        <div key={item.label} className="bg-[#17352f] px-5 py-5 text-white">
-                            <p className="text-[13px] text-white/60">{item.label}</p>
-                            <p className="mt-1 text-[18px] font-semibold leading-7">{item.value}</p>
+                        <div key={item.label} className="border-b border-[#17352f]/10 px-5 py-5 text-[#17352f] last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 md:px-6 md:py-6">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9b5e43]">{item.label}</p>
+                            <p className="mt-2 text-[17px] font-semibold leading-6">{item.value}</p>
                         </div>
                     ))}
                 </div>
-                <div className="mx-auto mt-4 flex max-w-7xl flex-col gap-2 text-[15px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mx-auto mt-5 flex max-w-7xl flex-col gap-3 text-[14px] text-[#6d7974] sm:flex-row sm:items-center sm:justify-between">
                     <p>{content.header.phoneLead}</p>
-                    <div className="flex flex-col gap-1 font-semibold text-white sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                    <div className="flex flex-col gap-2 font-semibold text-[#17352f] sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                         {phones.map((phone) => (
                             <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="transition hover:text-[#f4c27d]">
                                 {phone}

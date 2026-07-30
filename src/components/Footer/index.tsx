@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import logo from "@/assets/images/uyut_logo.jpg";
+import { hotelInfo, normalizeLocale } from "@/lib/seo";
+
+const Footer = ({ locale }: { locale: string }) => {
+  const currentLocale = normalizeLocale(locale);
+  const isEnglish = currentLocale === "en";
+
+  return (
+    <footer className="bg-[#102b25] px-5 py-10 text-white md:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+        <Link
+          href={`/${currentLocale}`}
+          className="inline-flex items-center gap-3 self-start rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#f4c27d]/50"
+        >
+          <Image
+            src={logo}
+            width={48}
+            height={48}
+            alt={isEnglish ? "Uyut House logo" : "Логотип Уют хаус"}
+            className="h-12 w-12 rounded-full border border-white/40 object-cover"
+          />
+          <span>
+            <span className="block text-[17px] font-semibold">
+              {hotelInfo.shortName}
+            </span>
+            <span className="mt-1 block text-[12px] text-white/50">
+              {isEnglish ? hotelInfo.addressEn : hotelInfo.address}
+            </span>
+          </span>
+        </Link>
+
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-[13px] font-medium text-white/65">
+          <a className="transition hover:text-white" href="#rooms">
+            {isEnglish ? "Rooms" : "Номера"}
+          </a>
+          <a className="transition hover:text-white" href="#booking">
+            {isEnglish ? "Booking" : "Бронирование"}
+          </a>
+          <Link
+            className="transition hover:text-[#f4c27d]"
+            href={`/${currentLocale}/write-review`}
+          >
+            {isEnglish ? "Write a review" : "Оставить отзыв"}
+          </Link>
+          <a
+            className="transition hover:text-white"
+            href={hotelInfo.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Maps
+          </a>
+        </div>
+
+        <p className="text-[12px] text-white/40">
+          © {new Date().getFullYear()} Uyut House · Osh
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

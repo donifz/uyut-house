@@ -4,13 +4,13 @@ const LocalSeo = ({ locale }: { locale: string }) => {
   const content = getPageContent(locale);
 
   return (
-    <section className="bg-white px-5 py-20 md:px-8 md:py-24">
+    <section className="bg-white px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div>
-          <p className="mb-3 text-[15px] font-semibold text-[#9b5e43]">
+          <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9b5e43]">
             {content.localSeo.eyebrow}
           </p>
-          <h2 className="max-w-2xl text-[34px] font-semibold leading-tight text-[#17231f] md:text-[48px]">
+          <h2 className="max-w-2xl text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#17231f] md:text-[52px]">
             {content.localSeo.title}
           </h2>
           <div className="mt-6 space-y-5 text-[16px] leading-8 text-[#5f6b65]">
@@ -25,7 +25,7 @@ const LocalSeo = ({ locale }: { locale: string }) => {
             {content.localSeo.highlights.map((item) => (
               <article
                 key={item.title}
-                className="rounded-[8px] border border-[#e3ddd1] bg-[#f7f4ee] p-5"
+                className="rounded-[18px] border border-[#17352f]/10 bg-[#f7f4ee] p-5 transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(23,53,47,0.08)]"
               >
                 <h3 className="text-[18px] font-semibold text-[#17231f]">
                   {item.title}
@@ -37,11 +37,11 @@ const LocalSeo = ({ locale }: { locale: string }) => {
             ))}
           </div>
 
-          <div id="faq" className="mt-6 rounded-[8px] border border-[#e3ddd1]">
+          <div id="faq" className="mt-6 overflow-hidden rounded-[20px] border border-[#17352f]/10 bg-white shadow-[0_18px_48px_rgba(23,53,47,0.06)]">
             {content.localSeo.faqs.map((item, index) => (
               <details
                 key={item.question}
-                className="group border-b border-[#e3ddd1] p-5 last:border-b-0"
+                className="group border-b border-[#17352f]/10 p-5 transition open:bg-[#f7f4ee] last:border-b-0"
                 open={index === 0}
               >
                 <summary className="cursor-pointer list-none text-[17px] font-semibold leading-7 text-[#17231f] marker:hidden">
