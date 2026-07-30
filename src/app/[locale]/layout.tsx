@@ -1,5 +1,4 @@
 import '@/styles/globals.css'
-import Layout from "../../components/Layout";
 import {
   getLocaleSeo,
   getSeoMetadata,
@@ -34,9 +33,7 @@ export default function RootLayout({
             __html: stringifyJsonLd(structuredData),
           }}
         />
-        <Layout locale={params.locale}>
-          {children}
-        </Layout>
+        {children}
       </body>
     </html>
   );
