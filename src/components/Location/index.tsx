@@ -10,7 +10,7 @@ const Location = ({ locale }: { locale: string }) => {
                 <div className="flex flex-col justify-between gap-6">
                     <div className="rounded-[28px] bg-white p-7 shadow-[0_18px_48px_rgba(23,53,47,0.07)] md:p-10">
                         <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9b5e43]">{text.location.eyebrow}</p>
-                        <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#17231f] md:text-[44px]">{text.location.title}</h2>
+                        <h2 className="text-[40px] text-[#17231f] md:text-[54px]">{text.location.title}</h2>
                         <p className="mt-5 text-[16px] leading-8 text-[#5f6b65]">{text.location.text}</p>
                         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                             <a

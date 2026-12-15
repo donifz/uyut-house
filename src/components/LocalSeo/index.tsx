@@ -12,7 +12,7 @@ const LocalSeo = ({ locale }: { locale: string }) => {
           <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9b5e43]">
             {content.localSeo.eyebrow}
           </p>
-          <h2 className="max-w-2xl text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#17231f] md:text-[52px]">
+          <h2 className="max-w-2xl text-[44px] text-[#17231f] md:text-[64px]">
             {content.localSeo.title}
           </h2>
           <div className="mt-6 space-y-5 text-[16px] leading-8 text-[#5f6b65]">

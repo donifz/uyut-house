@@ -40,7 +40,7 @@ const Cooperation = ({ locale }: { locale: string }) => {
             <div className="mx-auto grid max-w-7xl gap-10 overflow-hidden rounded-[28px] bg-[#17352f] p-6 text-white shadow-[0_30px_80px_rgba(23,53,47,0.16)] md:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:p-14">
                 <div>
                     <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#f4c27d]">{content.cooperation.eyebrow}</p>
-                    <h2 className="text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-white md:text-[52px]">
+                    <h2 className="text-[44px] text-white md:text-[64px]">
                         {content.cooperation.title}
                     </h2>
                     <p className="mt-5 max-w-xl text-[16px] leading-8 text-white/65">

@@ -6,6 +6,7 @@ import Layout from "@/components/Layout";
 import LocalSeo from "@/components/LocalSeo";
 import Location from "@/components/Location";
 import Rooms from "@/components/Rooms";
+import Story from "@/components/Story";
 import { routeLocales } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -16,6 +17,7 @@ export default function Home({ params }: { params: { locale: string } }) {
   return (
     <Layout locale={params.locale}>
       <main>
+        <Story locale={params.locale} />
         <Rooms locale={params.locale} />
         <Gallery locale={params.locale} />
         <Amenities locale={params.locale} />

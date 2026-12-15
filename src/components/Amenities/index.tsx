@@ -53,12 +53,12 @@ const Amenities = ({ locale }: { locale: string }) => {
             <div className="absolute -right-8 -top-16 h-56 w-56 rounded-full border border-[#f4c27d]/20" />
             <div className="relative mx-auto max-w-7xl">
                 <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#f4c27d]">{text.eyebrow}</p>
-                <h2 className="max-w-2xl text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[52px]">{text.title}</h2>
+                <h2 className="max-w-2xl text-[44px] md:text-[64px]">{text.title}</h2>
                 <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {text.items.map((item) => (
                         <div
                             key={item.title}
-                            className="flex gap-5 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition hover:bg-white/[0.08]"
+                            className="reveal flex gap-5 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition hover:bg-white/[0.08]"
                         >
                             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f4c27d]/15 text-[#f4c27d]">
                                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
