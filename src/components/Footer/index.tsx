@@ -3,6 +3,7 @@ import Link from "next/link";
 import logo from "@/assets/images/uyut_logo.jpg";
 import { getPageContent, hotelInfo, localizedPath, normalizeLocale } from "@/lib/seo";
 import { getSiteText } from "@/lib/site-text";
+import { getLandings } from "@/lib/landings";
 
 const Footer = ({ locale }: { locale: string }) => {
   const currentLocale = normalizeLocale(locale);
@@ -47,6 +48,11 @@ const Footer = ({ locale }: { locale: string }) => {
           >
             {ui.review}
           </Link>
+          {getLandings(currentLocale).map((item) => (
+            <Link key={item.slug} className="transition hover:text-white" href={`${base}/${item.slug}`}>
+              {item.landing.navLabel}
+            </Link>
+          ))}
           <a
             className="transition hover:text-white"
             href={hotelInfo.googleMapsUrl}
