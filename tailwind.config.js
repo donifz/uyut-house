@@ -35,8 +35,8 @@ const config = {
     },
 
 		fontFamily: {
-			sans: ["Noto Sans", "sans-serif"],
-			serif: ["Vollkorn", "serif"],
+			sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+			display: ["var(--font-display)", "Georgia", "serif"],
 		},
     fontSize: {
 			sm: ["12px", "20px"],

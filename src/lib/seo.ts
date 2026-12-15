@@ -160,7 +160,7 @@ const ruContent: PageContent = {
     navMap: "Карта",
     call: "Позвонить",
     eyebrow: "Хостел и гостиница в Оше",
-    title: "Уют хаус - номера и хостел в Оше",
+    title: "Уют хаус — номера и хостел в Оше",
     description:
       "Чистые комнаты от 800 сом, спокойная атмосфера и понятные условия для гостей, которым нужен ночлег, гостиница или альтернатива квартире посуточно.",
     roomsCta: "Смотреть номера",
@@ -279,7 +279,7 @@ const enContent: PageContent = {
     navMap: "Map",
     call: "Call",
     eyebrow: "Hostel and hotel in Osh",
-    title: "Uyut House - rooms and hostel in Osh",
+    title: "Uyut House — rooms and hostel in Osh",
     description:
       "Clean rooms from 800 KGS, a calm atmosphere and simple booking for guests who need a hostel, hotel room or short-stay accommodation in Osh.",
     roomsCta: "View rooms",

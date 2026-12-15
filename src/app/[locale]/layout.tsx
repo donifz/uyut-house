@@ -1,4 +1,17 @@
 import '@/styles/globals.css'
+import { Cormorant_Garamond, Manrope } from "next/font/google";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+const sans = Manrope({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-sans",
+  display: "swap",
+});
 import {
   getLocaleSeo,
   getSeoMetadata,
@@ -25,7 +38,7 @@ export default function RootLayout({
   const structuredData = getStructuredData(params.locale);
 
   return (
-    <html lang={seo.htmlLang}>
+    <html lang={seo.htmlLang} className={`${display.variable} ${sans.variable}`}>
       <body>
         <script
           type="application/ld+json"

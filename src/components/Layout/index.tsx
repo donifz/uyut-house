@@ -1,5 +1,6 @@
 import Header from "../Header"
 import MobileBar from "../MobileBar"
+import FloatingBook from "../FloatingBook"
 
 const Layout = ({
   children,
@@ -17,6 +18,7 @@ const Layout = ({
     <Header locale={locale} path={path}/>
       {children}
       <MobileBar locale={locale} whatsappHref={whatsappHref}/>
+      <FloatingBook locale={locale} href={whatsappHref}/>
     </div>
   )
 }

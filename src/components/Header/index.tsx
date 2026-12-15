@@ -12,6 +12,8 @@ import {
 } from "@/lib/seo";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { getSiteText } from "@/lib/site-text";
+import { getDesignText, ratings } from "@/lib/design-text";
+import BookingWidget from "@/components/BookingWidget";
 
 const phones = hotelInfo.phones;
 const instagramUrl = hotelInfo.instagramUrl;
@@ -120,53 +122,58 @@ const Header = ({ locale, path = "" }: { locale: string; path?: string }) => {
 
     return (
         <div className="bg-[#f7f4ee]">
-            <section className="relative min-h-[680px] overflow-hidden bg-[#17352f] text-white md:min-h-[760px]">
-                <Image
-                    src={heroImage}
-                    alt={content.header.heroAlt}
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="scale-[1.02] object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,29,25,0.94)_0%,rgba(11,29,25,0.72)_46%,rgba(11,29,25,0.24)_100%)]" />
-                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(11,29,25,0.78)_0%,transparent_45%)]" />
+            <section className="relative min-h-[100svh] overflow-hidden bg-[#17352f] text-white">
+                <div className="hero-zoom absolute inset-0">
+                    <Image
+                        src={heroImage}
+                        alt={content.header.heroAlt}
+                        fill
+                        priority
+                        sizes="100vw"
+                        className="object-cover object-center"
+                    />
+                </div>
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,24,20,0.92)_0%,rgba(9,24,20,0.66)_50%,rgba(9,24,20,0.2)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(9,24,20,0.85)_0%,transparent_50%)]" />
 
-                <div className="relative mx-auto flex min-h-[680px] max-w-7xl flex-col px-5 md:min-h-[760px] md:px-8 lg:px-10">
+                <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col px-5 md:px-8 lg:px-10">
                     {navBar}
 
-                    <div className="flex flex-1 items-center py-16 md:py-20">
-                        <div className="max-w-3xl">
-                            <p className="mb-5 inline-flex items-center rounded-full border border-[#f4c27d]/30 bg-[#f4c27d]/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#f4c27d] backdrop-blur-sm">
-                                {content.header.eyebrow}
-                            </p>
-                            <h1 className="max-w-3xl text-[44px] font-semibold leading-[0.98] tracking-[-0.04em] text-white md:text-[68px] lg:text-[80px]">
+                    <div className="flex flex-1 items-center py-14 md:py-20">
+                        <div className="w-full">
+                            <div className="hero-in flex flex-wrap items-center gap-3">
+                                <span className="inline-flex items-center rounded-full border border-[#f4c27d]/35 bg-[#f4c27d]/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#f4c27d] backdrop-blur-sm">
+                                    {content.header.eyebrow}
+                                </span>
+                                {[ratings.google, ratings.twoGis].map((r) => (
+                                    <span
+                                        key={r.label}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-[12px] font-semibold text-white backdrop-blur-sm"
+                                    >
+                                        <span className="text-[#f4c27d]">★</span> {r.value} <span className="font-medium text-white/60">{r.label}</span>
+                                    </span>
+                                ))}
+                            </div>
+                            <h1 className="hero-in mt-7 max-w-4xl text-[54px] text-white md:text-[88px] lg:text-[108px]">
                                 {content.header.title}
                             </h1>
-                            <p className="mt-7 max-w-2xl text-[16px] leading-8 text-white/72 md:text-[19px]">
+                            <p className="hero-in-delay mt-6 max-w-2xl text-[16px] leading-8 text-white/75 md:text-[19px]">
                                 {content.header.description}
                             </p>
-                            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                                <a
-                                    href={hotelInfo.primaryPhoneHref}
-                                    className="inline-flex justify-center rounded-xl bg-[#f4c27d] px-7 py-4 text-[15px] font-semibold text-[#17352f] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-white"
-                                >
-                                    {content.header.call}
-                                </a>
-                                <a
-                                    href={homeAnchor("rooms")}
-                                    className="inline-flex justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
-                                >
-                                    {content.header.roomsCta}
-                                </a>
-                            </div>
+                            <BookingWidget texts={getDesignText(currentLocale).booking} whatsappUrl={hotelInfo.whatsappUrl} />
+                            <a
+                                href={homeAnchor("rooms")}
+                                className="hero-in-delay mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-white/85 underline-offset-8 transition hover:text-[#f4c27d] hover:underline"
+                            >
+                                {content.header.roomsCta} ↓
+                            </a>
                         </div>
                     </div>
                 </div>
             </section>
 
             <section className="relative bg-[#f7f4ee] px-5 pb-8 md:px-8">
-                <div className="mx-auto -mt-12 grid max-w-7xl overflow-hidden rounded-[22px] border border-white/70 bg-white shadow-[0_24px_70px_rgba(23,53,47,0.14)] md:grid-cols-4">
+                <div className="mx-auto -mt-10 grid max-w-7xl overflow-hidden rounded-[22px] border border-white/70 bg-white shadow-[0_24px_70px_rgba(23,53,47,0.14)] md:grid-cols-4">
                     {content.header.facts.map((item) => (
                         <div key={item.label} className="border-b border-[#17352f]/10 px-5 py-5 text-[#17352f] last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 md:px-6 md:py-6">
                             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9b5e43]">{item.label}</p>

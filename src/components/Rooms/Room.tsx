@@ -15,7 +15,7 @@ const Room = ({ room, locale }: { room: RoomView; locale: string }) => {
     const href = `${localizedPath(locale)}${roomPath(room.slug)}`;
 
     return (
-        <article className="group flex flex-col overflow-hidden rounded-[22px] border border-[#17352f]/10 bg-white shadow-[0_18px_48px_rgba(45,56,50,0.07)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_64px_rgba(45,56,50,0.13)]">
+        <article className="reveal group flex flex-col overflow-hidden rounded-[22px] border border-[#17352f]/10 bg-white shadow-[0_18px_48px_rgba(45,56,50,0.07)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_64px_rgba(45,56,50,0.13)]">
             <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-[#e9e1d5]" aria-label={room.title}>
                 <Image
                     fill
