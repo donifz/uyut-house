@@ -1,4 +1,6 @@
-import { getPageContent } from "@/lib/seo";
+import Link from "next/link";
+import { getPageContent, localizedPath } from "@/lib/seo";
+import { getLandings } from "@/lib/landings";
 
 const LocalSeo = ({ locale }: { locale: string }) => {
   const content = getPageContent(locale);
@@ -16,6 +18,17 @@ const LocalSeo = ({ locale }: { locale: string }) => {
           <div className="mt-6 space-y-5 text-[16px] leading-8 text-[#5f6b65]">
             {content.localSeo.paragraphs.map((text) => (
               <p key={text}>{text}</p>
+            ))}
+          </div>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {getLandings(locale).map((item) => (
+              <Link
+                key={item.slug}
+                href={`${localizedPath(locale)}/${item.slug}`}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[#17352f]/15 bg-[#f7f4ee] px-5 text-[14px] font-semibold text-[#17352f] transition hover:border-[#9b5e43] hover:text-[#9b5e43]"
+              >
+                {item.landing.navLabel}
+              </Link>
             ))}
           </div>
         </div>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, localizedPath, routeLocales } from "@/lib/seo";
 import { roomPath, roomSlugs } from "@/lib/rooms";
+import { landingSlugs } from "@/lib/landings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-15");
@@ -21,5 +22,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...home, ...rooms];
+  const landings = routeLocales.flatMap((locale) =>
+    landingSlugs.map((slug) => ({
+      url: absoluteUrl(`${localizedPath(locale)}/${slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: locale === "ru" ? 0.95 : 0.75,
+    })),
+  );
+
+  return [...home, ...landings, ...rooms];
 }
