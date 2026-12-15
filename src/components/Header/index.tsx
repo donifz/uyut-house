@@ -6,20 +6,117 @@ import {
     getPageContent,
     hotelInfo,
     localeLabels,
+    localizedPath,
     normalizeLocale,
     visibleLocales,
 } from "@/lib/seo";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { getSiteText } from "@/lib/site-text";
 
 const phones = hotelInfo.phones;
 const instagramUrl = hotelInfo.instagramUrl;
 const whatsappUrl = hotelInfo.whatsappUrl;
 
-const Header = ({ locale }: { locale: string }) => {
+const Header = ({ locale, path = "" }: { locale: string; path?: string }) => {
     const currentLocale = normalizeLocale(locale);
     const content = getPageContent(currentLocale);
     const reviewHref = `/${currentLocale}/write-review`;
-    const reviewLabel = currentLocale === "en" ? "Write a review" : "Оставить отзыв";
+    const reviewLabel = getSiteText(currentLocale).ui.review;
+    const home = localizedPath(currentLocale) || "/";
+    const homeAnchor = (id: string) => `${localizedPath(currentLocale)}/#${id}`;
+
+    const navBar = (
+        <header className="mt-4 flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#102d27]/55 px-3 shadow-2xl shadow-black/10 backdrop-blur-md md:mt-6 md:h-[76px] md:px-5">
+            <Link href={home} className="flex items-center gap-3" aria-label={hotelInfo.name}>
+                <Image
+                    src={logo}
+                    width={48}
+                    height={48}
+                    alt={content.header.logoAlt}
+                    className="h-11 w-11 rounded-full border-2 border-white/70 object-cover"
+                />
+                <span>
+                    <span className="block text-[16px] font-semibold leading-none md:text-[18px]">
+                        {hotelInfo.shortName}
+                    </span>
+                    <span className="mt-1 hidden text-[10px] uppercase tracking-[0.16em] text-white/55 sm:block">
+                        Osh · Kyrgyzstan
+                    </span>
+                </span>
+            </Link>
+
+            <nav className="hidden items-center gap-6 text-[13px] font-medium text-white/75 lg:flex">
+                <a className="transition hover:text-white" href={homeAnchor("rooms")}>
+                    {content.header.navRooms}
+                </a>
+                <a className="transition hover:text-white" href={homeAnchor("booking")}>
+                    {content.header.navBooking}
+                </a>
+                <a className="transition hover:text-white" href={homeAnchor("map")}>
+                    {content.header.navMap}
+                </a>
+                <Link className="transition hover:text-[#f4c27d]" href={reviewHref}>
+                    {reviewLabel}
+                </Link>
+                <a
+                    className="inline-flex items-center gap-1.5 transition hover:text-white"
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <InstagramIcon />
+                    Instagram
+                </a>
+                <a
+                    className="inline-flex items-center gap-1.5 transition hover:text-white"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <WhatsAppIcon />
+                    WhatsApp
+                </a>
+            </nav>
+
+            <div className="flex items-center gap-2">
+                <div className="flex rounded-xl border border-white/20 bg-white/5 p-1">
+                    {visibleLocales.map((item) => {
+                        const href = `${item === "ru" ? "/ru" : `/${item}`}${path}`;
+                        const isActive = item === currentLocale;
+
+                        return (
+                            <Link
+                                key={item}
+                                href={href}
+                                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                                    isActive
+                                        ? "bg-white text-[#17352f]"
+                                        : "text-white/70 hover:text-white"
+                                }`}
+                            >
+                                {localeLabels[item]}
+                            </Link>
+                        );
+                    })}
+                </div>
+
+                <a
+                    href={hotelInfo.primaryPhoneHref}
+                    className="hidden rounded-xl bg-[#f4c27d] px-5 py-3 text-[13px] font-semibold text-[#17352f] shadow-lg shadow-black/10 transition hover:bg-white sm:inline-flex"
+                >
+                    {content.header.call}
+                </a>
+            </div>
+        </header>
+    );
+
+    if (path) {
+        return (
+            <div className="bg-[#17352f] px-5 pb-4 text-white md:px-8 lg:px-10">
+                <div className="mx-auto max-w-7xl">{navBar}</div>
+            </div>
+        );
+    }
 
     return (
         <div className="bg-[#f7f4ee]">
@@ -36,93 +133,7 @@ const Header = ({ locale }: { locale: string }) => {
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(11,29,25,0.78)_0%,transparent_45%)]" />
 
                 <div className="relative mx-auto flex min-h-[680px] max-w-7xl flex-col px-5 md:min-h-[760px] md:px-8 lg:px-10">
-                    <header className="mt-4 flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#102d27]/55 px-3 shadow-2xl shadow-black/10 backdrop-blur-md md:mt-6 md:h-[76px] md:px-5">
-                        <a href="#" className="flex items-center gap-3" aria-label={hotelInfo.name}>
-                            <Image
-                                src={logo}
-                                width={48}
-                                height={48}
-                                alt={content.header.logoAlt}
-                                className="h-11 w-11 rounded-full border-2 border-white/70 object-cover"
-                            />
-                            <span>
-                                <span className="block text-[16px] font-semibold leading-none md:text-[18px]">
-                                    {hotelInfo.shortName}
-                                </span>
-                                <span className="mt-1 hidden text-[10px] uppercase tracking-[0.16em] text-white/55 sm:block">
-                                    Osh · Kyrgyzstan
-                                </span>
-                            </span>
-                        </a>
-
-                        <nav className="hidden items-center gap-6 text-[13px] font-medium text-white/75 lg:flex">
-                            <a className="transition hover:text-white" href="#rooms">
-                                {content.header.navRooms}
-                            </a>
-                            <a className="transition hover:text-white" href="#booking">
-                                {content.header.navBooking}
-                            </a>
-                            <a
-                                className="transition hover:text-white"
-                                href={hotelInfo.googleMapsUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {content.header.navMap}
-                            </a>
-                            <Link className="transition hover:text-[#f4c27d]" href={reviewHref}>
-                                {reviewLabel}
-                            </Link>
-                            <a
-                                className="inline-flex items-center gap-1.5 transition hover:text-white"
-                                href={instagramUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <InstagramIcon />
-                                Instagram
-                            </a>
-                            <a
-                                className="inline-flex items-center gap-1.5 transition hover:text-white"
-                                href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <WhatsAppIcon />
-                                WhatsApp
-                            </a>
-                        </nav>
-
-                        <div className="flex items-center gap-2">
-                            <div className="flex rounded-xl border border-white/20 bg-white/5 p-1">
-                                {visibleLocales.map((item) => {
-                                    const href = item === "ru" ? "/ru" : `/${item}`;
-                                    const isActive = item === currentLocale;
-
-                                    return (
-                                        <Link
-                                            key={item}
-                                            href={href}
-                                            className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
-                                                isActive
-                                                    ? "bg-white text-[#17352f]"
-                                                    : "text-white/70 hover:text-white"
-                                            }`}
-                                        >
-                                            {localeLabels[item]}
-                                        </Link>
-                                    );
-                                })}
-                            </div>
-
-                            <a
-                                href={hotelInfo.primaryPhoneHref}
-                                className="hidden rounded-xl bg-[#f4c27d] px-5 py-3 text-[13px] font-semibold text-[#17352f] shadow-lg shadow-black/10 transition hover:bg-white sm:inline-flex"
-                            >
-                                {content.header.call}
-                            </a>
-                        </div>
-                    </header>
+                    {navBar}
 
                     <div className="flex flex-1 items-center py-16 md:py-20">
                         <div className="max-w-3xl">
@@ -143,7 +154,7 @@ const Header = ({ locale }: { locale: string }) => {
                                     {content.header.call}
                                 </a>
                                 <a
-                                    href="#rooms"
+                                    href={homeAnchor("rooms")}
                                     className="inline-flex justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
                                 >
                                     {content.header.roomsCta}

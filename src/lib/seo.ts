@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { kyContent } from "./content-ky";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -11,8 +12,8 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const defaultLocale = "ru";
-export const routeLocales = ["ru", "en"] as const;
-export const visibleLocales = ["ru", "en"] as const;
+export const routeLocales = ["ru", "ky", "en"] as const;
+export const visibleLocales = ["ru", "ky", "en"] as const;
 
 export type RouteLocale = (typeof routeLocales)[number];
 
@@ -33,6 +34,11 @@ export const hotelInfo = {
   googleMapsUrl: "https://g.co/kgs/9HQ7HGA",
   bookingUrl: "https://www.booking.com/hotel/kg/uiut-khostel-osh.ru.html",
   twoGisUrl: "https://go.2gis.com/m7utj",
+  googleReviewUrl: "https://g.page/r/CWQHgffxtZt0EAI/review",
+  twoGisReviewsUrl:
+    "https://2gis.kg/osh/firm/70000001061053448/tab/reviews",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Uyut%20House%20Osh%2C%20%D1%83%D0%BB.%20%D0%90%D0%BB%D0%B8%D0%B5%D0%B2%D0%B0%2049%2C%20%D0%9E%D1%88&z=16&output=embed",
   ostrovokUrl:
     "https://ostrovok.ru/hotel/kyrgyzstan/osh2/mid10479279/uyut_house_osh_hostel/",
   checkinTime: "12:00",
@@ -43,6 +49,7 @@ export const hotelInfo = {
 
 export const localeLabels: Record<(typeof visibleLocales)[number], string> = {
   ru: "RU",
+  ky: "KG",
   en: "EN",
 };
 
@@ -90,7 +97,7 @@ export const roomOffers = [
   },
 ];
 
-type PageContent = {
+export type PageContent = {
   seoImageAlt: string;
   address: string;
   header: {
@@ -382,6 +389,7 @@ const enContent: PageContent = {
 
 export const pageContent: Record<RouteLocale, PageContent> = {
   ru: ruContent,
+  ky: kyContent,
   en: enContent,
 };
 
@@ -400,6 +408,13 @@ const localeSeo: Record<
     title: "Уют хаус | Хостел, гостиница и номера в Оше от 800 сом",
     description:
       "Уют хаус в Оше: хостел, недорогая гостиница и комнаты посуточно на ул. Алиева 49. Номера для гостей, семей и командировок, бронирование по телефону.",
+  },
+  ky: {
+    htmlLang: "ky-KG",
+    ogLocale: "ky_KG",
+    title: "Уют хаус | Оштогу хостел, мейманкана жана бөлмөлөр 800 сомдон",
+    description:
+      "Уют хаус Ошто: хостел, арзан мейманкана жана суткалык бөлмөлөр, Алиев көч. 49. Үй-бүлө, иш сапары жана туристтер үчүн бөлмөлөр, WhatsApp аркылуу брондоо.",
   },
   en: {
     htmlLang: "en",
@@ -460,11 +475,7 @@ export function getSeoMetadata(locale?: string): Metadata {
     keywords: seoKeywords,
     alternates: {
       canonical,
-      languages: {
-        "ru-KG": absoluteUrl(localizedPath("ru")),
-        en: absoluteUrl("/en"),
-        "x-default": absoluteUrl(localizedPath("ru")),
-      },
+      languages: languageAlternates(),
     },
     icons: {
       icon: "/static/favicons/favicon.ico",
@@ -477,7 +488,7 @@ export function getSeoMetadata(locale?: string): Metadata {
       siteName: hotelInfo.latinName,
       type: "website",
       locale: seo.ogLocale,
-      alternateLocale: ["ru_KG", "en_US"].filter(
+      alternateLocale: ["ru_KG", "ky_KG", "en_US"].filter(
         (item) => item !== seo.ogLocale,
       ),
       images: [
@@ -638,6 +649,16 @@ export function getStructuredData(locale?: string) {
         })),
       },
     ],
+  };
+}
+
+/** hreflang map for a page; `path` is the part after the locale prefix, e.g. "/rooms/double-room". */
+export function languageAlternates(path = ""): Record<string, string> {
+  return {
+    "ru-KG": absoluteUrl(`${localizedPath("ru")}${path}`),
+    "ky-KG": absoluteUrl(`/ky${path}`),
+    en: absoluteUrl(`/en${path}`),
+    "x-default": absoluteUrl(`${localizedPath("ru")}${path}`),
   };
 }
 
