@@ -16,7 +16,7 @@ type Quote = {
 export const testimonials: Quote[] = [
   {
     name: "Bronté A.",
-    date: "2025",
+    date: "2026",
     lang: "en",
     text: "Kind hosts, clean, spacious rooms, great value for money and safe quiet. 5 mins walk to Globus supermarket and multiple restaurants. Would stay again.",
     translation: {
@@ -26,7 +26,7 @@ export const testimonials: Quote[] = [
   },
   {
     name: "Александр Д.",
-    date: "2025",
+    date: "2026",
     lang: "ru",
     text: "Очень уютный хостел с приятной домашней атмосферой. Здесь чисто, комфортно и есть всё необходимое для проживания.",
     translation: {
@@ -36,7 +36,7 @@ export const testimonials: Quote[] = [
   },
   {
     name: "Elisa M.",
-    date: "2025",
+    date: "2026",
     lang: "es",
     text: "¡Una casa magnífica! La dueña es muy amable, las habitaciones son cómodas y limpias. Las camas son muy confortables y pudimos descansar tranquilos. Sin duda lo recomendamos!",
     translation: {
