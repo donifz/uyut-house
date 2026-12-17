@@ -93,7 +93,7 @@ export const roomOffers = [
     name: "Комфортный номер",
     places: 2,
     roomPrice: 1600,
-    personPrice: 1500,
+    personPrice: 800,
   },
 ];
 
